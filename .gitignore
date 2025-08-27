@@ -1,0 +1,4 @@
+# Opcional: agrega tus patrones
+*.log
+.DS_Store
+Thumbs.db

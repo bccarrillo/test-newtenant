@@ -1,0 +1,13 @@
+-- 4_custom_connector.tsql (plantilla)
+-- Ajusta esta consulta a tu esquema real y ejecútala al habilitar un conector nuevo.
+-- Ejemplo ilustrativo (no productivo):
+INSERT INTO dbo.Connectors (connector_key, display_name)
+SELECT v.key, v.display
+FROM (VALUES
+   ('cliq_ach',     'Cliq ACH'),
+   ('card_connect', 'Card Connect')
+   -- ('new_gateway',  'New Gateway') -- Agregar aquí cuando corresponda
+) AS v(key, display)
+WHERE NOT EXISTS (
+  SELECT 1 FROM dbo.Connectors c WHERE c.connector_key = v.key
+);
